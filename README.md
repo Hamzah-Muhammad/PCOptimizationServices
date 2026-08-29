@@ -23,6 +23,7 @@ A complete, shipped Windows 11 PC-optimization suite: audit first, checkbox cons
 - [Repo layout](#repo-layout)
 - [Requirements](#requirements)
 - [Building from source](#building-from-source)
+- [Testing](#testing)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 
@@ -93,6 +94,7 @@ PCTuner-Optimization-Tool/
     ├── app.py                  ← desktop entry point (elevation, server, window)
     ├── backend/                ← routes, subprocess bridge to changes\*.ps1, models, reports
     ├── frontend/                ← React SPA (Vite), built to frontend\dist\
+    ├── tests/                   ← pytest suite: API routes, manifests, path safety, PowerShell bridge, reports
     └── PCTuner-Optimization-Tool.spec        ← PyInstaller onefile packaging spec
 ```
 
