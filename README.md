@@ -1,11 +1,12 @@
 # PCTuner-Optimization-Tool
 
+[![CI](https://github.com/Hamzah-Muhammad/PCTuner-Optimization-Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/Hamzah-Muhammad/PCTuner-Optimization-Tool/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D6.svg)](#requirements)
 [![Latest release](https://img.shields.io/github/v/release/Hamzah-Muhammad/PCTuner-Optimization-Tool)](https://github.com/Hamzah-Muhammad/PCTuner-Optimization-Tool/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB.svg?logo=python&logoColor=white)](python/pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.136-009688.svg?logo=fastapi&logoColor=white)](python/requirements.txt)
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=white)](python/frontend)
+[![React](https://img.shields.io/badge/React-19-61DAFB.svg?logo=react&logoColor=white)](python/frontend)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Vite-3178C6.svg?logo=typescript&logoColor=white)](python/frontend)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE.svg?logo=powershell&logoColor=white)](shared)
 
@@ -22,6 +23,7 @@ A complete, shipped Windows 11 PC-optimization suite: audit first, checkbox cons
 - [Repo layout](#repo-layout)
 - [Requirements](#requirements)
 - [Building from source](#building-from-source)
+- [Testing](#testing)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 
@@ -92,6 +94,7 @@ PCTuner-Optimization-Tool/
     ├── app.py                  ← desktop entry point (elevation, server, window)
     ├── backend/                ← routes, subprocess bridge to changes\*.ps1, models, reports
     ├── frontend/                ← React SPA (Vite), built to frontend\dist\
+    ├── tests/                   ← pytest suite: API routes, manifests, path safety, PowerShell bridge, reports
     └── PCTuner-Optimization-Tool.spec        ← PyInstaller onefile packaging spec
 ```
 
@@ -125,6 +128,17 @@ cd ..
 ```
 
 Packaging spec: `python/PCTuner-Optimization-Tool.spec`. Full architecture/design rationale: `docs/PYTHON_REWRITE_DESIGN.md`.
+
+## Testing
+
+```powershell
+cd python
+.venv\Scripts\python.exe -m ruff check .     # lint (config in pyproject.toml)
+.venv\Scripts\python.exe -m pytest -q        # backend: API routes, manifests, path safety, PowerShell bridge, reports
+cd frontend && npm run lint && npm run build  # frontend: oxlint + tsc + vite build
+```
+
+The same checks run on every push via [GitHub Actions](.github/workflows/ci.yml) on a Windows runner, since the PowerShell bridge tests exercise real `powershell.exe`.
 
 ## License
 
